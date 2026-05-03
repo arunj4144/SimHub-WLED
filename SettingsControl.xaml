@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="Halcyon.WLED.SettingsControl"
+<UserControl x:Class="Halcyon.WLED.SettingsControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -6,40 +6,142 @@
              xmlns:local="clr-namespace:Halcyon.WLED"
              xmlns:styles="clr-namespace:SimHub.Plugins.Styles;assembly=SimHub.Plugins" mc:Ignorable="d" 
              xmlns:ui="clr-namespace:SimHub.Plugins.UI;assembly=SimHub.Plugins" 
-             d:DesignHeight="300" d:DesignWidth="300">
+             d:DesignHeight="600" d:DesignWidth="400">
 
-    <Grid>
-        <styles:SHSection Title="WLED Settings">
-            <StackPanel>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Row="0" Grid.Column="0" TextWrapping="Wrap" Text="Strip URL"/>
-                    <TextBox x:Name="UrlInput"  Grid.Row="0" Grid.Column="1" TextWrapping="Wrap" Text="wled-table.local" Width="150"/>
-                    <TextBlock Grid.Row="1" Grid.Column="0" TextWrapping="Wrap" Text="Strip Port"/>
-                    <TextBox x:Name="PortInput" Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" Text="21324" Width="150" />
-                    <TextBlock Grid.Row="2" Grid.Column="0" TextWrapping="Wrap" Text="LED Amount"/>
-                    <TextBox x:Name="LedAmout" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Text="60" Width="150" />
-                    <TextBlock Grid.Row="3" Grid.Column="0" TextWrapping="Wrap" Text="LED Offset"/>
-                    <TextBox x:Name="LedOffset" Grid.Row="3" Grid.Column="1" TextWrapping="Wrap" Text="0" Width="150" />
-                    <TextBlock Grid.Row="4" Grid.Column="0" TextWrapping="Wrap" Text="Mirror"/>
-                    <CheckBox x:Name="Mirror" Grid.Row="4" Grid.Column="1"/>
-                    <TextBlock Grid.Row="5" Grid.Column="0" TextWrapping="Wrap" Text="Center"/>
-                    <CheckBox x:Name="Center" Grid.Row="5" Grid.Column="1"/>
-                    <styles:SHButtonPrimary Grid.Row="6" Grid.Column="1" Click="Apply">Apply</styles:SHButtonPrimary>
-                </Grid>
-            </StackPanel>
-        </styles:SHSection>
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <styles:SHSection Title="WLED Settings">
+                <StackPanel>
+
+                    <!-- Strip -->
+                    <TextBlock Text="Strip" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Strip URL" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="UrlInput" Text="wled-table.local" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Strip Port" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="PortInput" Text="21324" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="LED Amount" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="LedAmout" Text="60" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="LED Offset" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="LedOffset" Text="0" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Mirror" Width="180" VerticalAlignment="Center"/>
+                        <CheckBox x:Name="Mirror" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Center" Width="180" VerticalAlignment="Center"/>
+                        <CheckBox x:Name="Center" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- RPM -->
+                    <TextBlock Text="RPM Display" FontWeight="Bold" Margin="0,12,0,5"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Adaptive RPM (auto-floor)" Width="180" VerticalAlignment="Center"/>
+                        <CheckBox x:Name="AdaptiveRpm" IsChecked="True" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="RPM Min % (if not adaptive)" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="RpmMinPercent" Text="0" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Solid RPM Color" Width="180" VerticalAlignment="Center"
+                                   ToolTip="All active LEDs share one color determined by current RPM%"/>
+                        <CheckBox x:Name="SolidRpmColor" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- RPM Zone Colors -->
+                    <TextBlock Text="RPM Zone Colors (Blue→Green→Yellow→Red)" FontWeight="Bold" Margin="0,12,0,5"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Separator LEDs (standard mode)" Width="180" VerticalAlignment="Center"
+                                   ToolTip="Insert a black pixel at each zone boundary (25/50/75%). Standard L-to-R mode only — useful for diffuser setups."/>
+                        <CheckBox x:Name="SeparatorLeds" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Zone 1 (low, 0-25%)" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ColorZone1" Text="#0000FF" Width="100" TextChanged="ColorInput_TextChanged"/>
+                        <Rectangle x:Name="ColorZone1Preview" Width="20" Height="20" Margin="5,0,0,0" Stroke="Gray"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Zone 2 (25-50%)" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ColorZone2" Text="#00FF00" Width="100" TextChanged="ColorInput_TextChanged"/>
+                        <Rectangle x:Name="ColorZone2Preview" Width="20" Height="20" Margin="5,0,0,0" Stroke="Gray"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Zone 3 (50-75%)" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ColorZone3" Text="#FFFF00" Width="100" TextChanged="ColorInput_TextChanged"/>
+                        <Rectangle x:Name="ColorZone3Preview" Width="20" Height="20" Margin="5,0,0,0" Stroke="Gray"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Zone 4 (high, 75-100%)" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ColorZone4" Text="#FF0000" Width="100" TextChanged="ColorInput_TextChanged"/>
+                        <Rectangle x:Name="ColorZone4Preview" Width="20" Height="20" Margin="5,0,0,0" Stroke="Gray"/>
+                    </StackPanel>
+
+                    <!-- Shift -->
+                    <TextBlock Text="Shift Blinker" FontWeight="Bold" Margin="0,12,0,5"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Blink on Shift" Width="180" VerticalAlignment="Center"/>
+                        <CheckBox x:Name="BlinkOnShift" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Trigger by" Width="180" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ShiftTriggerMode" Width="150" SelectionChanged="ShiftTriggerMode_SelectionChanged">
+                            <ComboBoxItem Content="Percent" IsSelected="True"/>
+                            <ComboBoxItem Content="RPM"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock x:Name="ShiftTriggerLabel" Text="Shift at (% of maxRPM)" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ShiftTriggerValue" Text="90" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Shift Color" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ColorShift" Text="#FF0000" Width="100" TextChanged="ColorInput_TextChanged"/>
+                        <Rectangle x:Name="ColorShiftPreview" Width="20" Height="20" Margin="5,0,0,0" Stroke="Gray"/>
+                    </StackPanel>
+
+                    <!-- Flags -->
+                    <TextBlock Text="Flag Display" FontWeight="Bold" Margin="0,12,0,5"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Side-only (keep RPM bar)" Width="180" VerticalAlignment="Center"/>
+                        <CheckBox x:Name="FlagSideOnly" IsChecked="True" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Flag Zone Size (% each end)" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="FlagZonePercent" Text="15" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Yellow Flag" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ColorYellowFlag" Text="#FFFF00" Width="100" TextChanged="ColorInput_TextChanged"/>
+                        <Rectangle x:Name="ColorYellowFlagPreview" Width="20" Height="20" Margin="5,0,0,0" Stroke="Gray"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Blue Flag" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ColorBlueFlag" Text="#0000FF" Width="100" TextChanged="ColorInput_TextChanged"/>
+                        <Rectangle x:Name="ColorBlueFlagPreview" Width="20" Height="20" Margin="5,0,0,0" Stroke="Gray"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Green Flag" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ColorGreenFlag" Text="#00FF00" Width="100" TextChanged="ColorInput_TextChanged"/>
+                        <Rectangle x:Name="ColorGreenFlagPreview" Width="20" Height="20" Margin="5,0,0,0" Stroke="Gray"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                        <TextBlock Text="Red Flag" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="ColorRedFlag" Text="#FF0000" Width="100" TextChanged="ColorInput_TextChanged"/>
+                        <Rectangle x:Name="ColorRedFlagPreview" Width="20" Height="20" Margin="5,0,0,0" Stroke="Gray"/>
+                    </StackPanel>
+
+                    <styles:SHButtonPrimary Click="Apply" Margin="0,14,0,0" Width="150" HorizontalAlignment="Left">Apply</styles:SHButtonPrimary>
+
+                </StackPanel>
+            </styles:SHSection>
+        </Grid>
+    </ScrollViewer>
 </UserControl>

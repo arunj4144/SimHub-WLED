@@ -1,4 +1,4 @@
-﻿using GameReaderCommon;
+using GameReaderCommon;
 using SimHub.Plugins;
 using System;
 using System.Windows.Media;
@@ -12,7 +12,7 @@ namespace Halcyon.WLED
     {
         public WLEDSettings Settings;
 
-        private WLEDHelper LedHelper { get; set; }
+        public WLEDHelper LedHelper { get; set; }
 
         /// <summary>
         /// Instance of the current plugin manager
@@ -50,11 +50,22 @@ namespace Halcyon.WLED
                 return;
             }
 
-            var rpm = data.NewData.Rpms;
-            var maxRpm = data.NewData.MaxRpm;
-            var shouldShift = data.NewData.CarSettings_RPMShiftLight1 == 1.0;
+            var rpm = Convert.ToDouble(data.NewData.Rpms);
+            var maxRpm = Convert.ToDouble(data.NewData.MaxRpm);
 
-            LedHelper.ShowRpm(rpm, maxRpm, shouldShift);
+            string activeFlag = "";
+            try {
+                if (Convert.ToDouble(pluginManager.GetPropertyValue("DataCorePlugin.GameData.Flag_Yellow") ?? 0) > 0) activeFlag = "Yellow";
+                else if (Convert.ToDouble(pluginManager.GetPropertyValue("DataCorePlugin.GameData.Flag_Red") ?? 0) > 0) activeFlag = "Red";
+                else if (Convert.ToDouble(pluginManager.GetPropertyValue("DataCorePlugin.GameData.Flag_Blue") ?? 0) > 0) activeFlag = "Blue";
+                else if (Convert.ToDouble(pluginManager.GetPropertyValue("DataCorePlugin.GameData.Flag_Green") ?? 0) > 0) activeFlag = "Green";
+            } catch {
+                // Ignore if flags are not supported by the current game
+            }
+
+            long currentTicks = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
+
+            LedHelper.ShowRpm(rpm, maxRpm, activeFlag, currentTicks);
         }
 
         /// <summary>
@@ -92,6 +103,7 @@ namespace Halcyon.WLED
 
             LedHelper = new WLEDHelper(Settings.stripUrl, Settings.stripPort);
             LedHelper.LedAmount = Settings.ledAmount;
+            LedHelper.UpdateSettings(Settings);
         }
     }
 }
